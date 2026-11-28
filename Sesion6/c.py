@@ -2,10 +2,8 @@ from heapq import heapify, heappush, heappushpop
 from collections import deque
 
 class MaxHeap:
-    def __init__(self,l=[]) -> None:
-        h = [-x for x in l]
-        heapify(h)
-        self.heap = h
+    def __init__(self) -> None:
+        self.heap = []
 
     def push(self,item):
         heappush(self.heap,-item)
@@ -24,9 +22,8 @@ class MaxHeap:
         heapify(self.heap)
 
 class MinHeap:
-    def __init__(self,l=[]) -> None:
-        self.heap = l
-        heapify(self.heap)
+    def __init__(self) -> None:
+        self.heap = []
 
     def push(self,item):
         heappush(self.heap,item)
@@ -66,6 +63,7 @@ for _ in range(int(input())):
             maxh.push(item)
         elif not q:
             seguir = True
+            i+=1
             continue
 
         # Actualizamos máximo y mínimo
@@ -82,7 +80,6 @@ for _ in range(int(input())):
         else:
             # Actualizamos maxlen
             num_flores = len(q)
-            # print(q, q_max, q_min)
             if num_flores > maxlen:
                 maxlen = num_flores
             seguir = True

@@ -36,6 +36,7 @@ def explore(ini: TrieNode) -> str:
             nd = node.children[char]
             q.append((s+char,nd))
 
+    del q
     return ""
 
 trie = Trie()
