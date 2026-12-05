@@ -14,14 +14,14 @@ Luego, tenemos que p_n = 1 + p_(n-1) + 2*p_(n-2)
 from functools import cache
 
 @cache
-def calc(n):
+def p(n):
     if n==1:
         return 1
     elif n==2:
         return 2
     else:
-        return 1 + calc(n-1) + 2*calc(n-2)
+        return 1 + p(n-1) + 2*p(n-2)
 
 for _ in range(int(input())):
     n = int(input())
-    print(calc(n))
+    print(p(n))

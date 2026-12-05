@@ -1,4 +1,4 @@
-from heapq import heapify, heappush, heappushpop
+from heapq import heappush, heappushpop, _siftup, _siftdown # type: ignore[attr-defined] 
 from collections import deque
 
 class MaxHeap:
@@ -18,8 +18,12 @@ class MaxHeap:
         return -self.heap[0]
 
     def remove(self, item: int) -> None:
-        self.heap.remove(-item)
-        heapify(self.heap)
+        i = self.heap.index(-item)
+        last = self.heap.pop()
+        if i < len(self.heap):
+            self.heap[i] = last
+            _siftup(self.heap, i)
+            _siftdown(self.heap, 0, i)
 
 class MinHeap:
     def __init__(self) -> None:
@@ -38,8 +42,12 @@ class MinHeap:
         return self.heap[0]
 
     def remove(self, item: int) -> None:
-        self.heap.remove(item)
-        heapify(self.heap)
+        i = self.heap.index(item)
+        last = self.heap.pop()
+        if i < len(self.heap):
+            self.heap[i] = last
+            _siftup(self.heap, i)
+            _siftdown(self.heap, 0, i)
 
 for _ in range(int(input())):
     n_flores, max_diff = map(int,input().split())

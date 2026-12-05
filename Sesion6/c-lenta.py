@@ -1,16 +1,56 @@
+from heapq import heapify, heappush, heappushpop
 from collections import deque
-from bisect import insort
+
+class MaxHeap:
+    def __init__(self) -> None:
+        self.heap = []
+
+    def push(self,item):
+        heappush(self.heap,-item)
+
+    def pushpop(self,item) -> int:
+        return -heappushpop(self.heap,-item)
+
+    def __len__(self):
+        return len(self.heap)
+
+    def ma(self) -> int:
+        return -self.heap[0]
+
+    def remove(self, item: int) -> None:
+        self.heap.remove(-item)
+        heapify(self.heap)
+
+class MinHeap:
+    def __init__(self) -> None:
+        self.heap = []
+
+    def push(self,item):
+        heappush(self.heap,item)
+
+    def pushpop(self,item) -> int:
+        return heappushpop(self.heap,item)
+
+    def __len__(self):
+        return len(self.heap)
+
+    def mi(self) -> int:
+        return self.heap[0]
+
+    def remove(self, item: int) -> None:
+        self.heap.remove(item)
+        heapify(self.heap)
 
 for _ in range(int(input())):
     n_flores, max_diff = map(int,input().split())
     puntuaciones = list(map(int,input().split()))
 
+    minh = MinHeap()
+    maxh = MaxHeap()
+
+    q = deque()
     i = 0
     maxlen = 0
-    q = deque()
-    l = []
-    q_min = float("+inf")
-    q_max = float("-inf")
 
     seguir = True
     item = puntuaciones[i]
@@ -19,30 +59,27 @@ for _ in range(int(input())):
         if seguir:
             item = puntuaciones[i]
             q.append(item)
-            insort(l,item)
+            minh.push(item)
+            maxh.push(item)
+        elif not q:
+            seguir = True
+            i+=1
+            continue
 
-            # Actualizar máximos y mínimos
-            if item > q_max:
-                q_max = item
-            if item < q_min:
-                q_min = item
-        else:
-            if not q:
-                seguir = True
-                continue
-            q_max = l[-1]
-            q_min = l[0]
+        # Actualizamos máximo y mínimo
+        q_max = maxh.ma()
+        q_min = minh.mi()
 
         # Comprobar diferencias
         if q_max - q_min > max_diff:
             # Nos hemos pasado, quitamos por la izquierda hasta no pasarnos
             seguir = False
             item = q.popleft()
-            l.remove(item)
+            maxh.remove(item)
+            minh.remove(item)
         else:
             # Actualizamos maxlen
             num_flores = len(q)
-            # print(q, q_max, q_min)
             if num_flores > maxlen:
                 maxlen = num_flores
             seguir = True
